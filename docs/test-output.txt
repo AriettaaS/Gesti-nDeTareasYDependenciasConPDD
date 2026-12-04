@@ -1,0 +1,19 @@
+﻿
+> gestyproof@1.0.0 test
+> node --test
+
+✔ acepta una dependencia válida y no modifica el grafo original (0.6205ms)
+✔ rechaza un ciclo indirecto y conserva el grafo anterior (0.9129ms)
+✔ rechaza un ciclo directo de dos tareas y conserva el grafo (0.8035ms)
+✔ rechaza una dependencia de una tarea consigo misma (0.1282ms)
+✔ rechaza duplicados sin cambiar el estado (0.0918ms)
+✔ la búsqueda encuentra caminos transitivos y termina con ciclos existentes (0.0678ms)
+✔ el límite es ocho tareas y los identificadores inválidos se informan (0.2944ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75.6707

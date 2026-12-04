@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6fb">
+    <title>GestyProof — tareas sin ciclos</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="GestyProof, inicio">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>gesty<span class="brand-accent">proof</span></span>
+      </a>
+      <span class="topbar-note">Demostrador PDD · TAIS 2026-B</span>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">GESTIÓN DE PROYECTOS</p>
+          <h1>Un proyecto avanza.<br><span>Sus dependencias no se enredan.</span></h1>
+          <p class="intro-copy">
+            Registra las tareas y sus requisitos. GestyProof bloquea cualquier
+            dependencia que cierre un ciclo, incluso si es indirecto.
+          </p>
+        </div>
+        <div class="proof-chip">
+          <span class="proof-dot" aria-hidden="true"></span>
+          Regla modelada en Verus
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Gestor de tareas">
+        <div class="panel panel-controls">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">PROYECTO DE DEMOSTRACIÓN</p>
+              <h2>Organiza el trabajo</h2>
+            </div>
+            <span id="task-count" class="count-pill">0 / 8 tareas</span>
+          </div>
+
+          <form id="task-form" class="form-block">
+            <label for="task-name">Nueva tarea</label>
+            <div class="input-action">
+              <input id="task-name" name="taskName" maxlength="60" placeholder="Ej. Revisar requisitos" required>
+              <button id="add-task-button" class="button button-dark" type="submit">Añadir</button>
+            </div>
+            <p id="task-message" class="form-message" aria-live="polite"></p>
+          </form>
+
+          <div class="divider"></div>
+
+          <form id="dependency-form" class="form-block">
+            <label for="dependent-task">Registrar dependencia</label>
+            <p class="field-hint">La tarea de la izquierda necesita primero a la de la derecha.</p>
+            <div class="dependency-fields">
+              <select id="dependent-task" name="dependentTask" required aria-label="Tarea que depende"></select>
+              <span class="dependency-arrow" aria-hidden="true">→</span>
+              <select id="prerequisite-task" name="prerequisiteTask" required aria-label="Tarea requerida"></select>
+            </div>
+            <button id="add-dependency-button" class="button button-primary" type="submit">
+              <span aria-hidden="true">＋</span> Registrar dependencia
+            </button>
+            <p id="dependency-message" class="form-message" aria-live="polite"></p>
+          </form>
+
+          <div class="divider"></div>
+          <div class="panel-actions">
+            <button id="load-demo-button" class="button button-quiet" type="button">Restablecer demo</button>
+            <button id="clear-button" class="button button-quiet" type="button">Limpiar proyecto</button>
+          </div>
+        </div>
+
+        <div class="panel panel-graph">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ESTADO DEL PROYECTO</p>
+              <h2>Tareas y dependencias</h2>
+            </div>
+            <span id="graph-status" class="status-pill">
+              <span class="status-icon" aria-hidden="true">✓</span>
+              Sin ciclos
+            </span>
+          </div>
+          <div class="graph-legend">
+            <span class="legend-line" aria-hidden="true"></span>
+            <span>A requiere primero a B</span>
+          </div>
+          <div id="task-list" class="task-list" aria-live="polite"></div>
+          <div class="dependency-list-block">
+            <div class="list-heading">
+              <h3>Dependencias registradas</h3>
+              <span id="dependency-count" class="small-count">0</span>
+            </div>
+            <ul id="dependency-list" class="dependency-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="note" aria-label="Límite del demostrador">
+        <span class="note-icon" aria-hidden="true">i</span>
+        <p>
+          El demostrador admite hasta 8 tareas por sesión. Los datos se mantienen
+          en memoria; al recargar la página puedes volver a cargar el escenario.
+        </p>
+      </section>
+
+      <footer>
+        <span>GestyProof</span>
+        <span>Prevención de ciclos · Evidencia PDD separada de pruebas de interfaz</span>
+      </footer>
+    </main>
+  </body>
+</html>
