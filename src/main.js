@@ -84,6 +84,13 @@ function renderTaskOptions() {
     const previousValue = select.value;
     select.replaceChildren();
 
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Selecciona tarea";
+    placeholder.disabled = true;
+    placeholder.selected = true;
+    select.append(placeholder);
+
     for (const [index, name] of state.tasks.entries()) {
       const option = document.createElement("option");
       option.value = String(index);
